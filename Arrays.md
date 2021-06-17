@@ -1,0 +1,118 @@
+## Table of Contents
+1. [Installing Matrix Software](#Installing-Matrix-Software)
+2. [Installing ODAS](#Installing-ODAS)
+3. [Installing Recording System for CSE4223](#Installing-Recording-System-for-CSE4223)
+   * [Rclone](#Rclone)
+   * [NTP Service](#NTP-Service)
+   * [System Install](#System-Install)
+4. [Other Useful Links](#Other-Useful-Links)
+
+<sup>All Matrix and ODAS installation instructions are credited to IntRoLab and Matrix Lab. Reference: [Direction of Arrival for MATRIX Voice/Creator Using ODAS](https://www.hackster.io/matrix-labs/direction-of-arrival-for-matrix-voice-creator-using-odas-b7a15b) </sup>
+
+---
+All programs are running on `Raspbian GNU/Linux 9 (stretch)`.
+### Installing Matrix Software
+
+Add Repository & Key
+
+```
+curl https://apt.matrix.one/doc/apt-key.gpg | sudo apt-key add -
+echo "deb https://apt.matrix.one/raspbian $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/matrixlabs.list
+```
+Update Packages & Install
+```
+sudo apt-get update
+sudo apt-get upgrade
+```
+Install MATRIX Dependancies (one at a time)
+```
+sudo apt install matrixio-creator-init
+sudo apt install libmatrixio-creator-hal
+sudo apt install libmatrixio-creator-hal-dev
+```
+Reboot Your Device
+```
+sudo reboot
+```
+Install MATRIX Kernel Modules
+```
+sudo apt install matrixio-kernel-modules
+```
+Reboot Once More
+```
+sudo reboot
+```
+---
+### Installing ODAS
+Install Required Dependancies (one at a time)
+```
+sudo apt-get install g++ git cmake
+sudo apt-get install libfftw3-dev
+sudo apt-get install libconfig-dev
+sudo apt-get install libasound2-dev
+sudo apt install libjson-c-dev
+```
+Clone & Build Our ODAS Repository
+```
+cd ~/
+git clone https://github.com/yihanhu97/odas.git
+cd odas
+git checkout record
+mkdir build
+cd build
+cmake ..
+make
+```
+This branch of ODAS recorded data from **all eight microphones** and writes them into raw files that can be decoded into eight channel recordings on Audacity. 
+
+---
+### Installing Recording System for CSE4223
+#### Rclone
+Install Rclone 
+```
+curl -L https://raw.github.com/pageauc/rclone4pi/master/rclone-install.sh | bash
+```
+#### NTP Service
+Install NTPD and Connect to UCSD NTP server
+```
+sudo apt-get install ntp
+sudo systemctl stop systemd-timesyncd
+sudo systemctl disable systemd-timesyncd
+​sudo /etc/init.d/ntp stop
+sudo /etc/init.d/ntp start
+```
+Edit NTP Configuration File
+```
+sudo nano /etc/ntp.conf
+```
+Add the Following Line to the File
+```
+# pool.ntp.org maps to more than 300 low-stratum NTP servers.
+# Your server will pick a different set every time it starts up.
+# *** Please consider joining the pool! ***
+# *** ***
+server ntp.ucsd.edu
+```
+Restart NTP Service
+```
+sudo /etc/init.d/ntp restart
+```
+<sup>Reference: [NTP Client and Server on RaspBerry Pi](http://raspberrypi.tomasgreno.cz/ntp-client-and-server.html) </sup>
+
+#### System Install
+Clone & Build Recording System Made Specifically for the Lab
+```
+cd ~/odas
+git clone https://github.com/yihanhu97/SoundMapping-ODAS.git
+cd SoundMapping-ODAS
+git checkout system-install
+```
+Run the Python Script to Install and Provide a Device Number
+```
+python3 build.py
+```
+
+---
+## Other Useful Links
+### Raspberry Pi Setup
+1. Head to section 7 for enterprise WiFi setup. [Raspberry Pi Setup Tutorial](https://mrswirlyeyes.com/tutorials/raspberry_pi_setup)
