@@ -1,7 +1,7 @@
 ## Table of Contents
 1. [Installing Matrix Software](#Installing-Matrix-Software)
 2. [Installing ODAS](#Installing-ODAS)
-3. [Installing Recording System for CSE4223](#Installing-Recording-System-for-CSE4223)
+3. [Installing Recording System](#Installing-Recording-System)
    * [Rclone](#Rclone)
    * [NTP Service](#NTP-Service)
    * [System Install](#System-Install)
@@ -66,7 +66,7 @@ make
 This branch of ODAS recorded data from **all eight microphones** and writes them into raw files that can be decoded into eight channel recordings on Audacity. 
 
 ---
-### Installing Recording System for CSE4223
+### Installing Recording System
 #### Rclone
 Install Rclone 
 ```
