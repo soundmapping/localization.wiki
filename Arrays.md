@@ -103,9 +103,9 @@ sudo /etc/init.d/ntp restart
 Clone & Build Recording System Made Specifically for the Lab
 ```
 cd ~/odas
-git clone https://github.com/yihanhu97/SoundMapping-ODAS.git
-cd SoundMapping-ODAS
-git checkout system-install
+git clone https://github.com/soundmapping/localization.git
+cd localization
+git checkout array
 ```
 Run the Python Script to Install and Provide a Device Number
 ```
