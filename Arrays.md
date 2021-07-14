@@ -12,7 +12,7 @@
 ---
 All programs are running on `Raspbian GNU/Linux 9 (stretch)`.
 Note: Use this URL to download the Raspbian 9 OS. This is to make sure that the Raspbian Pi could connect to an enterprise network:
-https://downloads.raspberrypi.org/raspbian/images/raspbian-2019-06-24/2019-06-20-raspbian-buster.zip (need to be edited)
+https://downloads.raspberrypi.org/raspbian/images/raspbian-2019-06-24/2019-06-20-raspbian-buster.zip (need to be double-checked)
 
 ### Installing Matrix Software
 
@@ -119,3 +119,9 @@ python3 build.py
 ## Other Useful Links
 ### Raspberry Pi Setup
 1. Head to section 7 for enterprise WiFi setup. [Raspberry Pi Setup Tutorial](https://mrswirlyeyes.com/tutorials/raspberry_pi_setup)
+2. In the case Raspberry Pi could not connect to an Enterprise Network, refer to [luixnr's post](https://www.raspberrypi.org/forums/viewtopic.php?t=284526) on how to replace the wpa_supplicant Driver. To summarize, insert the following code at the end of `/etc/dhcpcd.conf` :
+```
+interface wlan0
+env ifwireless=1
+env wpa_supplicant_driver=wext
+```
