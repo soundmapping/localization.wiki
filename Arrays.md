@@ -11,6 +11,9 @@
 
 ---
 All programs are running on `Raspbian GNU/Linux 9 (stretch)`.
+Note: Use this URL to download the Raspbian 9 OS. This is to make sure that the Raspbian Pi could connect to an enterprise network:
+https://downloads.raspberrypi.org/raspbian/images/raspbian-2019-06-24/2019-06-20-raspbian-buster.zip (need to be edited)
+
 ### Installing Matrix Software
 
 Add Repository & Key
