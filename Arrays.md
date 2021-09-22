@@ -24,14 +24,14 @@ echo "deb https://apt.matrix.one/raspbian $(lsb_release -sc) main" | sudo tee /e
 ```
 Update Packages & Install
 ```
-sudo apt-get update
-sudo apt-get upgrade
+sudo apt-get update -y
+sudo apt-get upgrade -y
 ```
 Install MATRIX Dependancies (one at a time)
 ```
-sudo apt install matrixio-creator-init
-sudo apt install libmatrixio-creator-hal
-sudo apt install libmatrixio-creator-hal-dev
+sudo apt install matrixio-creator-init -y
+sudo apt install libmatrixio-creator-hal -y
+sudo apt install libmatrixio-creator-hal-dev -y
 ```
 Reboot Your Device
 ```
@@ -39,7 +39,7 @@ sudo reboot
 ```
 Install MATRIX Kernel Modules
 ```
-sudo apt install matrixio-kernel-modules
+sudo apt install matrixio-kernel-modules -y
 ```
 Reboot Once More
 ```
@@ -49,11 +49,11 @@ sudo reboot
 ### Installing ODAS
 Install Required Dependancies (one at a time)
 ```
-sudo apt-get install g++ git cmake
-sudo apt-get install libfftw3-dev
-sudo apt-get install libconfig-dev
-sudo apt-get install libasound2-dev
-sudo apt install libjson-c-dev
+sudo apt-get install g++ git cmake -y
+sudo apt-get install libfftw3-dev -y
+sudo apt-get install libconfig-dev -y
+sudo apt-get install libasound2-dev -y
+sudo apt install libjson-c-dev -y
 ```
 Clone & Build Our ODAS Repository
 ```
@@ -78,7 +78,7 @@ curl -L https://raw.github.com/pageauc/rclone4pi/master/rclone-install.sh | bash
 #### NTP Service
 Install NTPD and Connect to UCSD NTP server
 ```
-sudo apt-get install ntp
+sudo apt-get install ntp -y
 sudo systemctl stop systemd-timesyncd
 sudo systemctl disable systemd-timesyncd
 ​sudo /etc/init.d/ntp stop
@@ -125,3 +125,5 @@ interface wlan0
 env ifwireless=1
 env wpa_supplicant_driver=wext
 ```
+### Debugging Tips
+To make sure that the Matrix Creator Hardware is working well, run the [FPGA test](https://community.matrix.one/t/matrix-creator-voice-hardware-test/1310)
